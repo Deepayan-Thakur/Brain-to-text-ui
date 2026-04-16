@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================== DESIGN TOKENS ===================== */
+:root {
+  --bg-primary: #080808;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --text-primary: #ebebeb;
+  --text-secondary: #888;
+  --text-muted: #444;
+  --accent: #ffffff;
+  --accent-dim: rgba(255, 255, 255, 0.5);
+}
+
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html { scroll-behavior: smooth; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+
+/* ===================== GLASS CARD ===================== */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+}
+
+.glass-purple {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+}
+
+/* ===================== GRADIENT TEXT — minimal plain white ===================== */
+.gradient-text { color: #ffffff; }
+.gradient-text-cyan { color: #e8e8e8; }
+.gradient-text-purple { color: #e8e8e8; }
+
+/* ===================== GLOW — removed ===================== */
+.glow-cyan { box-shadow: none; }
+.glow-purple { box-shadow: none; }
+.glow-text-cyan { color: #ffffff; }
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes borderPulse {
+  0%, 100% { border-color: rgba(255,255,255,0.07); }
+  50% { border-color: rgba(255,255,255,0.18); }
+}
+
+/* ===================== ANIMATED CLASSES ===================== */
+.animate-float { animation: floatY 5s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+.animate-border-glow { animation: borderPulse 3s ease-in-out infinite; }
+
+/* ===================== STATUS DOT ===================== */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b0b0b0;
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-neon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  border: none;
+  outline: none;
+}
+
+.btn-neon-cyan {
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.btn-neon-cyan:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.28);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-neon-purple {
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.btn-neon-purple:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.22);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-neon-solid {
+  background: rgba(255,255,255,0.88);
+  color: #0a0a0a;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+.btn-neon-solid:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(255,255,255,0.1);
+}
+
+/* ===================== TOOLTIP ===================== */
+.tooltip-custom {
+  background: rgba(10, 10, 10, 0.97);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #e0e0e0;
+  backdrop-filter: blur(8px);
+}
+
+/* ===================== SECTION LAYOUT ===================== */
+.section-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===================== PIPELINE NODE ===================== */
+.pipeline-node {
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+.pipeline-node:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.2) !important;
+}
+
+/* ===================== RECHARTS ===================== */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05) !important;
+}
+.recharts-text {
+  fill: rgba(255, 255, 255, 0.3) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11px !important;
+}
+
+/* ===================== ATTENTION CELL ===================== */
+.attention-cell { transition: all 0.4s ease; border-radius: 3px; }
+
+/* ===================== BEAM ENTRY ===================== */
+.beam-entry { transition: all 0.2s ease; }
+.beam-entry:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.14);
+}
+
+/* ===================== SHIMMER ===================== */
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.04) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ===================== CYBER GRID — removed ===================== */
+.cyber-grid-bg { background-image: none; }
